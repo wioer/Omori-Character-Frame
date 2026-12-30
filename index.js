@@ -469,9 +469,9 @@
           <img class="omori-sprite-thumb" src="${src}" style="visibility:${src ? "visible" : "hidden"}" />
           <span style="flex:1;overflow:hidden;text-overflow:ellipsis;cursor:pointer;" class="omori-preview-emo" data-emo="${key}" title="Нажми для предпросмотра">${label}</span>
           <label class="menu_button" style="padding:2px 6px;margin:0;cursor:pointer;">
-            PNG
-            <input type="file" accept="image/png,image/webp" style="display:none;" data-emo="${key}" />
-          </label>
+        IMG
+        <input type="file" accept="image/png,image/webp,image/gif" style="display:none;" data-emo="${key}" />
+        </label>
           ${src ? `<button class="menu_button omori-del-sprite" data-emo="${key}" style="padding:2px 6px;">×</button>` : ""}
         </div>
       `);
