@@ -118,7 +118,7 @@
   align-items: flex-end;
   justify-content: center;
   transform-origin: bottom center;
-  transform: scale(var(--omori-zoom, 1.14)) translateY(2%);
+  transform: scale(var(--omori-zoom, 1.14)) translateY(7%);
   pointer-events: none;
 }
 
