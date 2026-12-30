@@ -1,0 +1,212 @@
+#omori-frame-widget {
+  position: fixed;
+  top: 70px;
+  right: 12px;
+  width: 150px;
+  z-index: 9999;
+  background: #000;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px #000, 4px 4px 0 rgba(0, 0, 0, 0.7);
+  font-family: "Courier New", monospace;
+  user-select: none;
+  image-rendering: pixelated;
+  box-sizing: border-box;
+}
+
+#omori-frame-widget.hidden {
+  display: none !important;
+}
+
+/* Шапка окна приложения */
+.omori-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #000;
+  color: #fff;
+  padding: 3px 5px;
+  border-bottom: 2px solid #fff;
+  cursor: grab;
+  touch-action: none;
+}
+
+.omori-titlebar:active {
+  cursor: grabbing;
+}
+
+.omori-char-name {
+  font-size: 10px;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 46px);
+}
+
+.omori-win-controls {
+  display: flex;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.omori-win-btn {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #fff;
+  background: #000;
+  color: #fff;
+  font-size: 9px;
+  line-height: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Плашка эмоции на всю ширину фрейма */
+.omori-emotion-bar {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 3px 2px;
+  border-bottom: 2px solid #fff;
+  text-transform: uppercase;
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Строго квадратный вьюпорт 1:1 */
+.omori-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: #111;
+}
+
+/* Зернистый дизеринг поверх фона */
+.omori-viewport::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.35) 1px, transparent 1px);
+  background-size: 3px 3px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#omori-sprite-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  animation: omori-idle 2.4s steps(2, end) infinite;
+}
+
+#omori-sprite-img.no-anim {
+  animation: none;
+}
+
+@keyframes omori-idle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(2px); }
+}
+
+@keyframes omori-sway {
+  0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
+  50% { transform: rotate(1.5deg) translateY(2px); }
+}
+
+@keyframes omori-trip {
+  0% { filter: hue-rotate(0deg) saturate(1.4); }
+  50% { filter: hue-rotate(45deg) saturate(1.8); }
+  100% { filter: hue-rotate(0deg) saturate(1.4); }
+}
+
+/* === ФОНЫ ЭМОЦИЙ (OMORI) === */
+.omori-viewport[data-emotion="neutral"] { background: linear-gradient(180deg, #0a0a0a 0%, #666 55%, #ececec 100%); }
+.omori-viewport[data-emotion="toast"] { background: radial-gradient(circle, #3a2a1a 0%, #050505 85%); }
+
+/* Радость */
+.omori-viewport[data-emotion="happy"] { background: linear-gradient(180deg, #fff033 0%, #ff99cc 100%); }
+.omori-viewport[data-emotion="ecstatic"] { background: linear-gradient(180deg, #ffee00 0%, #ff66b2 100%); }
+.omori-viewport[data-emotion="manic"] { background: linear-gradient(180deg, #ffcc00 0%, #ff0066 100%); }
+.omori-viewport[data-emotion="euphoric"] { background: radial-gradient(circle, #2a0010 25%, #ff0066 65%, #ffe600 100%); }
+
+/* Злость */
+.omori-viewport[data-emotion="angry"] { background: linear-gradient(180deg, #ffaa00 0%, #ff1e00 100%); }
+.omori-viewport[data-emotion="enraged"] { background: linear-gradient(180deg, #ff6600 0%, #cc0000 100%); }
+.omori-viewport[data-emotion="furious"] { background: linear-gradient(180deg, #b30000 0%, #ff0000 100%); }
+.omori-viewport[data-emotion="livid"] { background: radial-gradient(circle, #000 28%, #8a0000 68%, #ff3300 100%); }
+
+/* Грусть */
+.omori-viewport[data-emotion="sad"] { background: linear-gradient(180deg, #0033cc 0%, #00e5ff 100%); }
+.omori-viewport[data-emotion="depressed"] { background: linear-gradient(180deg, #001f7a 0%, #0088aa 100%); }
+.omori-viewport[data-emotion="miserable"] { background: linear-gradient(180deg, #00104d 0%, #004477 100%); }
+.omori-viewport[data-emotion="hopeless"] { background: radial-gradient(circle, #000 30%, #1a0066 65%, #00ccff 100%); }
+
+/* Влюблённость / Одержимость */
+.omori-viewport[data-emotion="amorousness"] { background: linear-gradient(180deg, #ff55aa 0%, #ffc2e2 100%); }
+.omori-viewport[data-emotion="passion"] { background: linear-gradient(180deg, #ff2a85 0%, #ff85c2 100%); }
+.omori-viewport[data-emotion="obsession"] { background: linear-gradient(180deg, #cc0099 0%, #ff00cc 100%); }
+.omori-viewport[data-emotion="yandere"] { background: radial-gradient(circle, #1a001a 25%, #cc0066 65%, #ff6600 100%); }
+
+/* Отвращение */
+.omori-viewport[data-emotion="aversion"] { background: linear-gradient(180deg, #22cc00 0%, #ccff00 100%); }
+.omori-viewport[data-emotion="disgust"] { background: linear-gradient(180deg, #119900 0%, #99cc00 100%); }
+.omori-viewport[data-emotion="nasty"] { background: linear-gradient(180deg, #0a6600 0%, #669900 100%); }
+.omori-viewport[data-emotion="disgusting"] { background: radial-gradient(circle, #0a140a 28%, #006633 68%, #99ff00 100%); }
+
+/* Расслабленность / Слабость */
+.omori-viewport[data-emotion="relaxed"] { background: linear-gradient(180deg, #bb33ff 0%, #4433ff 100%); }
+.omori-viewport[data-emotion="weakened"] { background: linear-gradient(180deg, #8822cc 0%, #2211aa 100%); }
+.omori-viewport[data-emotion="weak"] { background: linear-gradient(180deg, #551188 0%, #110066 100%); }
+.omori-viewport[data-emotion="atonic"] { background: radial-gradient(circle, #140014 30%, #4d004d 70%, #220088 100%); }
+
+/* Страх */
+.omori-viewport[data-emotion="afraid"] { background: linear-gradient(180deg, #111 0%, #3d3d3d 100%); }
+.omori-viewport[data-emotion="stressed"] { background: repeating-radial-gradient(circle, #000 0, #1a1a1a 2px, #000 4px); }
+.omori-viewport[data-emotion="terrified"] { background: radial-gradient(circle, #000 35%, #7a0000 100%); }
+.omori-viewport[data-emotion="traumatized"] { background: repeating-radial-gradient(circle, #000 0, #000 8px, #dcdcdc 9px, #000 12px); }
+
+/* === НОВЫЕ ВЕТКИ: АЛКОГОЛЬ, НАРКОТИКИ, ВОЗБУЖДЕНИЕ === */
+.omori-viewport[data-emotion="tipsy"] { background: linear-gradient(180deg, #ffb84d 0%, #cc5200 100%); }
+.omori-viewport[data-emotion="drunk"] { background: linear-gradient(180deg, #d97706 0%, #7c2d12 100%); }
+.omori-viewport[data-emotion="drunk"] #omori-sprite-img,
+.omori-viewport[data-emotion="wasted"] #omori-sprite-img { animation: omori-sway 2.8s ease-in-out infinite; }
+.omori-viewport[data-emotion="wasted"] { background: radial-gradient(circle, #1f0d05 25%, #9a3412 70%, #f59e0b 100%); }
+
+.omori-viewport[data-emotion="high"] { background: linear-gradient(180deg, #a855f7 0%, #06b6d4 100%); }
+.omori-viewport[data-emotion="tripping"] { background: linear-gradient(135deg, #ff00cc 0%, #3333ff 50%, #00ffcc 100%); animation: omori-trip 4s linear infinite; }
+.omori-viewport[data-emotion="crashing"] { background: linear-gradient(180deg, #1f2937 0%, #4b5563 50%, #111827 100%); }
+
+.omori-viewport[data-emotion="flushed"] { background: linear-gradient(180deg, #ff85b3 0%, #ff3385 100%); }
+.omori-viewport[data-emotion="aroused"] { background: linear-gradient(180deg, #ff1a75 0%, #99003d 100%); }
+.omori-viewport[data-emotion="overwhelmed"] { background: radial-gradient(circle, #2b0012 22%, #cc0052 65%, #ff4da6 100%); }
+
+/* Настройки в меню Extensions */
+.omori-sprite-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+  font-size: 12px;
+}
+.omori-sprite-thumb {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  background: #222;
+  border: 1px solid #555;
+}
