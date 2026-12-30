@@ -2,45 +2,55 @@
   const EXT_NAME = "omori_character_frame_v2";
 
   const EMOTIONS = {
-    neutral:     { en: "NEUTRAL",      ru: "НЕЙТРАЛЬНЫЙ",   fallback: "neutral" },
-    toast:       { en: "TOAST",        ru: "ВЫРУБЛЕН",      fallback: "neutral" },
-    happy:       { en: "HAPPY",        ru: "РАДОСТЬ",       fallback: "neutral" },
-    ecstatic:    { en: "ECSTATIC",     ru: "ВОСТОРГ",       fallback: "happy" },
-    manic:       { en: "MANIC",        ru: "МАНИЯ",         fallback: "happy" },
-    euphoric:    { en: "EUPHORIC",     ru: "ЭЙФОРИЯ",       fallback: "happy" },
-    angry:       { en: "ANGRY",        ru: "ЗЛОСТЬ",        fallback: "neutral" },
-    enraged:     { en: "ENRAGED",      ru: "БЕШЕНСТВО",     fallback: "angry" },
-    furious:     { en: "FURIOUS",      ru: "ЯРОСТЬ",        fallback: "angry" },
-    livid:       { en: "LIVID",        ru: "ВНЕ СЕБЯ",      fallback: "angry" },
-    sad:         { en: "SAD",          ru: "ГРУСТЬ",        fallback: "neutral" },
-    depressed:   { en: "DEPRESSED",    ru: "ДЕПРЕССИЯ",     fallback: "sad" },
-    miserable:   { en: "MISERABLE",    ru: "РАЗБИТ",        fallback: "sad" },
-    hopeless:    { en: "HOPELESS",     ru: "БЕЗНАДЁЖНОСТЬ", fallback: "sad" },
-    amorousness: { en: "AMOROUSNESS",  ru: "ВЛЮБЛЁННОСТЬ",  fallback: "neutral" },
-    passion:     { en: "PASSION",      ru: "СТРАСТЬ",       fallback: "amorousness" },
-    obsession:   { en: "OBSESSION",    ru: "ОДЕРЖИМОСТЬ",   fallback: "amorousness" },
-    yandere:     { en: "YANDERE",      ru: "ЯНДЕРЕ",        fallback: "obsession" },
-    aversion:    { en: "AVERSION",     ru: "НЕПРИЯЗНЬ",     fallback: "neutral" },
-    disgust:     { en: "DISGUST",      ru: "ОТВРАЩЕНИЕ",    fallback: "aversion" },
-    nasty:       { en: "NASTY",        ru: "МЕРЗОСТЬ",      fallback: "disgust" },
-    disgusting:  { en: "DISGUSTING",   ru: "ОМЕРЗЕНИЕ",     fallback: "disgust" },
-    relaxed:     { en: "RELAXED",      ru: "РАССЛАБЛЕН",    fallback: "neutral" },
-    weakened:    { en: "WEAKENED",     ru: "ОСЛАБЛЕН",      fallback: "relaxed" },
-    weak:        { en: "WEAK",         ru: "ОБЕССИЛЕН",     fallback: "weakened" },
-    atonic:      { en: "ATONIC",       ru: "БЕЗ СИЛ",       fallback: "weak" },
-    afraid:      { en: "AFRAID",       ru: "СТРАХ",         fallback: "neutral" },
-    stressed:    { en: "STRESSED OUT", ru: "СТРЕСС",        fallback: "afraid" },
-    terrified:   { en: "TERRIFIED",    ru: "УЖАС",          fallback: "afraid" },
-    traumatized: { en: "TRAUMATIZED",  ru: "ТРАВМИРОВАН",   fallback: "terrified" },
-    tipsy:       { en: "TIPSY",        ru: "НАВЕСЕЛЕ",      fallback: "relaxed" },
-    drunk:       { en: "DRUNK",        ru: "ПЬЯН",          fallback: "tipsy" },
-    wasted:      { en: "WASTED",       ru: "В СТЕЛЬКУ",     fallback: "drunk" },
-    high:        { en: "HIGH",         ru: "ПОД КАЙФОМ",    fallback: "relaxed" },
-    tripping:    { en: "TRIPPING",     ru: "ТРИП",          fallback: "high" },
-    crashing:    { en: "CRASHING",     ru: "ОТХОДНЯК",      fallback: "weak" },
-    flushed:     { en: "FLUSHED",      ru: "ВЛЕЧЕНИЕ",      fallback: "amorousness" },
-    aroused:     { en: "AROUSED",      ru: "ВОЗБУЖДЁН",     fallback: "flushed" },
-    overwhelmed: { en: "OVERWHELMED",  ru: "НА ГРАНИ",      fallback: "aroused" }
+    neutral:     { en: "NEUTRAL",      ru: "НЕЙТРАЛЬНЫЙ",  fallback: "neutral" },
+    toast:       { en: "TOAST",        ru: "ВЫРУБЛЕН",     fallback: "neutral" },
+    // Радость
+    happy:       { en: "HAPPY",        ru: "РАДОСТЬ",      fallback: "neutral" },
+    ecstatic:    { en: "ECSTATIC",     ru: "ВОСТОРГ",      fallback: "happy" },
+    manic:       { en: "MANIC",        ru: "МАНИЯ",        fallback: "happy" },
+    euphoric:    { en: "EUPHORIC",     ru: "ЭЙФОРИЯ",      fallback: "happy" },
+    // Злость
+    angry:       { en: "ANGRY",        ru: "ЗЛОСТЬ",       fallback: "neutral" },
+    enraged:     { en: "ENRAGED",      ru: "БЕШЕНСТВО",    fallback: "angry" },
+    furious:     { en: "FURIOUS",      ru: "ЯРОСТЬ",       fallback: "angry" },
+    livid:       { en: "LIVID",        ru: "ВНЕ СЕБЯ",     fallback: "angry" },
+    // Грусть
+    sad:         { en: "SAD",          ru: "ГРУСТЬ",       fallback: "neutral" },
+    depressed:   { en: "DEPRESSED",    ru: "ДЕПРЕССИЯ",    fallback: "sad" },
+    miserable:   { en: "MISERABLE",    ru: "РАЗБИТ",       fallback: "sad" },
+    hopeless:    { en: "HOPELESS",     ru: "БЕЗНАДЁЖНОСТЬ",fallback: "sad" },
+    // Влюблённость / Одержимость
+    amorousness: { en: "AMOROUSNESS",  ru: "ВЛЮБЛЁННОСТЬ", fallback: "neutral" },
+    passion:     { en: "PASSION",      ru: "СТРАСТЬ",      fallback: "amorousness" },
+    obsession:   { en: "OBSESSION",    ru: "ОДЕРЖИМОСТЬ",  fallback: "amorousness" },
+    yandere:     { en: "YANDERE",      ru: "ЯНДЕРЕ",       fallback: "obsession" },
+    // Отвращение
+    aversion:    { en: "AVERSION",     ru: "НЕПРИЯЗНЬ",    fallback: "neutral" },
+    disgust:     { en: "DISGUST",      ru: "ОТВРАЩЕНИЕ",   fallback: "aversion" },
+    nasty:       { en: "NASTY",        ru: "МЕРЗОСТЬ",     fallback: "disgust" },
+    disgusting:  { en: "DISGUSTING",   ru: "ОМЕРЗЕНИЕ",    fallback: "disgust" },
+    // Расслабленность / Слабость
+    relaxed:     { en: "RELAXED",      ru: "РАССЛАБЛЕН",   fallback: "neutral" },
+    weakened:    { en: "WEAKENED",     ru: "ОСЛАБЛЕН",     fallback: "relaxed" },
+    weak:        { en: "WEAK",         ru: "ОБЕССИЛЕН",    fallback: "weakened" },
+    atonic:      { en: "ATONIC",       ru: "БЕЗ СИЛ",      fallback: "weak" },
+    // Страх
+    afraid:      { en: "AFRAID",       ru: "СТРАХ",        fallback: "neutral" },
+    stressed:    { en: "STRESSED OUT", ru: "СТРЕСС",       fallback: "afraid" },
+    terrified:   { en: "TERRIFIED",    ru: "УЖАС",         fallback: "afraid" },
+    traumatized: { en: "TRAUMATIZED",  ru: "ТРАВМИРОВАН",  fallback: "terrified" },
+    // Алкоголь (<emo_intox>)
+    tipsy:       { en: "TIPSY",        ru: "НАВЕСЕЛЕ",     fallback: "relaxed" },
+    drunk:       { en: "DRUNK",        ru: "ПЬЯН",         fallback: "tipsy" },
+    wasted:      { en: "WASTED",       ru: "В СТЕЛЬКУ",    fallback: "drunk" },
+    // Наркотики (<emo_intox>)
+    high:        { en: "HIGH",         ru: "ПОД КАЙФОМ",   fallback: "relaxed" },
+    tripping:    { en: "TRIPPING",     ru: "ТРИП",         fallback: "high" },
+    crashing:    { en: "CRASHING",     ru: "ОТХОДНЯК",     fallback: "weak" },
+    // Возбуждение (<emo_psy>)
+    flushed:     { en: "FLUSHED",      ru: "ВЛЕЧЕНИЕ",     fallback: "amorousness" },
+    aroused:     { en: "AROUSED",      ru: "ВОЗБУЖДЁН",    fallback: "flushed" },
+    overwhelmed: { en: "OVERWHELMED",  ru: "НА ГРАНИ",     fallback: "aroused" }
   };
 
   const defaultSettings = {
@@ -54,7 +64,9 @@
     activeProfile: "Character",
     outfit: "Default",
     profiles: {
-      "Character": { "Default": {} }
+      "Character": {
+        "Default": {}
+      }
     }
   };
 
@@ -63,15 +75,16 @@
 
   function getSettings() {
     const ctx = SillyTavern.getContext();
-    if (!ctx.extensionSettings[EXT_NAME] || typeof ctx.extensionSettings[EXT_NAME] !== "object") {
-      ctx.extensionSettings[EXT_NAME] = JSON.parse(JSON.stringify(defaultSettings));
+    if (!ctx.extensionSettings[EXT_NAME]) {
+      ctx.extensionSettings[EXT_NAME] = structuredClone(defaultSettings);
     }
     const s = ctx.extensionSettings[EXT_NAME];
 
-    if (!s.profiles || typeof s.profiles !== "object" || Object.keys(s.profiles).length === 0) {
+    // Гарантируем, что всегда есть хотя бы один профиль и один костюм
+    if (!s.profiles || Object.keys(s.profiles).length === 0) {
       s.profiles = { "Character": { "Default": {} } };
     }
-    if (!s.profiles[s.activeProfile] || typeof s.profiles[s.activeProfile] !== "object") {
+    if (!s.profiles[s.activeProfile]) {
       s.activeProfile = Object.keys(s.profiles)[0];
     }
     const outfits = Object.keys(s.profiles[s.activeProfile]);
@@ -81,6 +94,7 @@
     } else if (!s.profiles[s.activeProfile][s.outfit]) {
       s.outfit = outfits[0];
     }
+
     return s;
   }
 
@@ -92,6 +106,7 @@
     if (!text) return "neutral";
     const lower = text.toLowerCase();
 
+    // 1. Трекер опьянения <emo_intox>
     const intoxMatch = text.match(/<emo_intox>[\s\S]*?<sb>([\s\S]*?)<\/sb>[\s\S]*?<lv>([\s\S]*?)<\/lv>[\s\S]*?<\/emo_intox>/i);
     if (intoxMatch) {
       const sb = intoxMatch[1].toLowerCase();
@@ -99,18 +114,20 @@
       if (!lv.includes("sober") && !lv.includes("трезв")) {
         if (lv.includes("crashing") || lv.includes("отходняк") || lv.includes("ломк")) return "crashing";
         if (lv.includes("tripping") || lv.includes("трип") || lv.includes("галлюц")) return "tripping";
-        if (lv.includes("high") || lv.includes("кайф") || /drug|наркот|кокаин|трав|weed|meth|lsd|экстази|таблет/.test(sb)) return "high";
+        if (lv.includes("high") || lv.includes("кайф") || sb.match(/drug|наркот|кокаин|трав|weed|meth|lsd|экстази|таблет/)) return "high";
         if (lv.includes("wasted") || lv.includes("стельку") || lv.includes("в хлам") || lv.includes("blackout")) return "wasted";
         if (lv.includes("drunk") || lv.includes("пьян")) return "drunk";
         if (lv.includes("tipsy") || lv.includes("buzzed") || lv.includes("навеселе") || lv.includes("подшофе")) return "tipsy";
       }
     }
 
+    // 2. Трекер возбуждения <emo_psy>
     const psyMatch = text.match(/<emo_psy>[\s\S]*?<lv>([\s\S]*?)<\/lv>[\s\S]*?<\/emo_psy>/i);
     if (psyMatch) {
       const lvText = psyMatch[1].toLowerCase();
       const pctMatch = lvText.match(/(\d{1,3})\s*%/);
-      if (pctMatch && /arousal|возбужд|lust|похот|desire|желани|страст/.test(lvText)) {
+      const isArousal = lvText.match(/arousal|возбужд|lust|похот|desire|желани|страст/);
+      if (pctMatch && isArousal) {
         const pct = parseInt(pctMatch[1], 10);
         if (pct >= 80) return "overwhelmed";
         if (pct >= 50) return "aroused";
@@ -118,6 +135,7 @@
       }
     }
 
+    // 3. Поиск по ключевым словам
     const rules = [
       ["traumatized", /травмир|traumatiz|сломлен/],
       ["terrified", /в ужасе|terrified|паник/],
@@ -161,7 +179,7 @@
     while (curr && !visited.has(curr)) {
       if (pack[curr]) return pack[curr];
       visited.add(curr);
-      curr = EMOTIONS[curr] ? EMOTIONS[curr].fallback : null;
+      curr = EMOTIONS[curr]?.fallback;
     }
     return pack.neutral || "";
   }
@@ -226,26 +244,6 @@
     if (img) img.classList.toggle("no-anim", !s.animate);
   }
 
-  function renderProfileSelect() {
-    const s = getSettings();
-    const sel = $("#omori-profile-select");
-    if (!sel.length) return;
-    sel.empty();
-    Object.keys(s.profiles).forEach((name) => {
-      sel.append($("<option>").val(name).text(name).prop("selected", name === s.activeProfile));
-    });
-  }
-
-  function renderOutfitSelect() {
-    const s = getSettings();
-    const sel = $("#omori-outfit-select");
-    if (!sel.length) return;
-    sel.empty();
-    Object.keys(s.profiles[s.activeProfile] || {}).forEach((name) => {
-      sel.append($("<option>").val(name).text(name).prop("selected", name === s.outfit));
-    });
-  }
-
   function updateFrame(forcedEmotion = null) {
     const ctx = SillyTavern.getContext();
     const s = getSettings();
@@ -255,18 +253,18 @@
     if (nameEl) nameEl.textContent = s.useCharCardName ? cardName : s.activeProfile;
 
     const chat = ctx.chat || [];
-    const lastBotMsg = [...chat].reverse().find((m) => !m.is_user);
-    const lastMsg = lastBotMsg ? (lastBotMsg.mes || "") : "";
+    const lastMsg = [...chat].reverse().find((m) => !m.is_user)?.mes || "";
     const lowerMsg = lastMsg.toLowerCase();
 
+    // Умное авто-переключение костюма (если у персонажа есть костюмы с mask / nomask или маск / без маск)
     const profileObj = s.profiles[s.activeProfile] || {};
     const outfitNames = Object.keys(profileObj);
     if (maskOffWords.some((w) => lowerMsg.includes(w))) {
-      const noMask = outfitNames.find((n) => /nomask|без маск|no mask/i.test(n));
-      if (noMask) { s.outfit = noMask; renderOutfitSelect(); }
+      const noMaskOutfit = outfitNames.find((n) => /nomask|без маск|no mask/i.test(n));
+      if (noMaskOutfit) { s.outfit = noMaskOutfit; renderOutfitSelect(); }
     } else if (maskOnWords.some((w) => lowerMsg.includes(w))) {
-      const withMask = outfitNames.find((n) => /(^|\s)(mask|в маск|маск)/i.test(n) && !/nomask|без маск/i.test(n));
-      if (withMask) { s.outfit = withMask; renderOutfitSelect(); }
+      const maskOutfit = outfitNames.find((n) => /(^|\s)(mask|в маск|маск)/i.test(n) && !/nomask|без маск/i.test(n));
+      if (maskOutfit) { s.outfit = maskOutfit; renderOutfitSelect(); }
     }
 
     const emo = forcedEmotion || detectEmotionFromMessage(lastMsg);
@@ -286,12 +284,30 @@
     }
   }
 
+  function renderProfileSelect() {
+    const s = getSettings();
+    const sel = $("#omori-profile-select");
+    sel.empty();
+    Object.keys(s.profiles).forEach((name) => {
+      sel.append(`<option value="${name}" ${name === s.activeProfile ? "selected" : ""}>${name}</option>`);
+    });
+  }
+
+  function renderOutfitSelect() {
+    const s = getSettings();
+    const sel = $("#omori-outfit-select");
+    sel.empty();
+    const outfits = Object.keys(s.profiles[s.activeProfile] || {});
+    outfits.forEach((name) => {
+      sel.append(`<option value="${name}" ${name === s.outfit ? "selected" : ""}>${name}</option>`);
+    });
+  }
+
   function renderSpriteList() {
     const s = getSettings();
     const container = $("#omori-sprite-list");
-    if (!container.length) return;
     container.empty();
-    const pack = (s.profiles[s.activeProfile] && s.profiles[s.activeProfile][s.outfit]) || {};
+    const pack = s.profiles[s.activeProfile]?.[s.outfit] || {};
 
     Object.entries(EMOTIONS).forEach(([key, data]) => {
       const label = s.lang === "ru" ? `${data.ru} (${data.en})` : data.en;
@@ -309,7 +325,7 @@
       `);
 
       row.find("input[type='file']").on("change", function (e) {
-        const file = e.target.files && e.target.files[0];
+        const file = e.target.files?.[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
@@ -340,10 +356,9 @@
   }
 
   function addSettingsUI() {
-    if ($("#omori-settings-drawer").length) return;
     const s = getSettings();
     const html = `
-      <div class="inline-drawer" id="omori-settings-drawer">
+      <div class="inline-drawer">
         <div class="inline-drawer-toggle inline-drawer-header">
           <b>Omori Character Frame</b>
           <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
@@ -361,6 +376,7 @@
             <input type="checkbox" id="omori-anim" ${s.animate ? "checked" : ""}/>
             <span>Анимация (idle) / Idle animation</span>
           </label>
+
           <div style="margin-top:8px;">
             <label>Язык / Language:</label>
             <select id="omori-lang" class="text_pole">
@@ -368,32 +384,35 @@
               <option value="en" ${s.lang === "en" ? "selected" : ""}>English (EN)</option>
             </select>
           </div>
+
           <div style="margin-top:8px;">
             <label>Размер / Size: <span id="omori-size-val">${s.size}</span>px</label>
             <input type="range" id="omori-size" min="100" max="240" value="${s.size}" style="width:100%;" />
           </div>
+
           <hr/>
           <label>Персонаж / Character:</label>
           <div style="display:flex;gap:4px;align-items:center;margin-top:4px;">
             <select id="omori-profile-select" class="text_pole" style="flex:1;"></select>
-            <button id="omori-add-profile" class="menu_button">+</button>
-            <button id="omori-ren-profile" class="menu_button">✎</button>
-            <button id="omori-del-profile" class="menu_button">×</button>
+            <button id="omori-add-profile" class="menu_button" title="Добавить">+</button>
+            <button id="omori-ren-profile" class="menu_button" title="Переименовать">✎</button>
+            <button id="omori-del-profile" class="menu_button" title="Удалить">×</button>
           </div>
+
           <label style="display:block;margin-top:8px;">Костюм / Outfit:</label>
           <div style="display:flex;gap:4px;align-items:center;margin-top:4px;">
             <select id="omori-outfit-select" class="text_pole" style="flex:1;"></select>
-            <button id="omori-add-outfit" class="menu_button">+</button>
-            <button id="omori-ren-outfit" class="menu_button">✎</button>
-            <button id="omori-del-outfit" class="menu_button">×</button>
+            <button id="omori-add-outfit" class="menu_button" title="Добавить">+</button>
+            <button id="omori-ren-outfit" class="menu_button" title="Переименовать">✎</button>
+            <button id="omori-del-outfit" class="menu_button" title="Удалить">×</button>
           </div>
+
           <div id="omori-sprite-list" style="max-height:260px;overflow-y:auto;margin-top:8px;"></div>
         </div>
       </div>
     `;
 
-    const target = $("#extensions_settings").length ? $("#extensions_settings") : $("#extensions_settings2");
-    target.append(html);
+    $("#extensions_settings").append(html);
     refreshAllUI();
 
     $("#omori-enable").on("change", function () { s.enabled = this.checked; applyVisuals(); saveSettings(); });
@@ -406,11 +425,14 @@
       applyVisuals(); saveSettings();
     });
 
+    // Управление персонажами
     $("#omori-profile-select").on("change", function () {
       s.activeProfile = this.value;
       s.outfit = Object.keys(s.profiles[s.activeProfile])[0] || "Default";
-      saveSettings(); refreshAllUI();
+      saveSettings();
+      refreshAllUI();
     });
+
     $("#omori-add-profile").on("click", function () {
       const name = prompt("Имя нового персонажа:");
       if (!name || !name.trim()) return;
@@ -418,8 +440,10 @@
       if (!s.profiles[clean]) s.profiles[clean] = { "Default": {} };
       s.activeProfile = clean;
       s.outfit = Object.keys(s.profiles[clean])[0];
-      saveSettings(); refreshAllUI();
+      saveSettings();
+      refreshAllUI();
     });
+
     $("#omori-ren-profile").on("click", function () {
       const oldName = s.activeProfile;
       const newName = prompt("Новое имя персонажа:", oldName);
@@ -429,21 +453,82 @@
       s.profiles[clean] = s.profiles[oldName];
       delete s.profiles[oldName];
       s.activeProfile = clean;
-      saveSettings(); refreshAllUI();
+      saveSettings();
+      refreshAllUI();
     });
+
     $("#omori-del-profile").on("click", function () {
       const name = s.activeProfile;
       if (!confirm(`Удалить персонажа "${name}" и все его спрайты?`)) return;
       delete s.profiles[name];
-      if (Object.keys(s.profiles).length === 0) s.profiles["Character"] = { "Default": {} };
+      if (Object.keys(s.profiles).length === 0) {
+        s.profiles["Character"] = { "Default": {} };
+      }
       s.activeProfile = Object.keys(s.profiles)[0];
+       s.activeProfile = Object.keys(s.profiles)[0];
       s.outfit = Object.keys(s.profiles[s.activeProfile])[0];
-      saveSettings(); refreshAllUI();
+      saveSettings();
+      refreshAllUI();
     });
 
+    // Управление костюмами
     $("#omori-outfit-select").on("change", function () {
       s.outfit = this.value;
-      saveSettings(); renderSpriteList(); updateFrame();
+      saveSettings();
+      renderSpriteList();
+      updateFrame();
     });
+
     $("#omori-add-outfit").on("click", function () {
- 
+      const name = prompt("Название костюма (например, В маске / Без маски):");
+      if (!name || !name.trim()) return;
+      const clean = name.trim();
+      if (!s.profiles[s.activeProfile][clean]) {
+        s.profiles[s.activeProfile][clean] = {};
+      }
+      s.outfit = clean;
+      saveSettings();
+      renderOutfitSelect();
+      renderSpriteList();
+      updateFrame();
+    });
+
+    $("#omori-ren-outfit").on("click", function () {
+      const oldName = s.outfit;
+      const newName = prompt("Новое название костюма:", oldName);
+      if (!newName || !newName.trim() || newName.trim() === oldName) return;
+      const clean = newName.trim();
+      if (s.profiles[s.activeProfile][clean]) { alert("Костюм с таким названием уже есть."); return; }
+      s.profiles[s.activeProfile][clean] = s.profiles[s.activeProfile][oldName];
+      delete s.profiles[s.activeProfile][oldName];
+      s.outfit = clean;
+      saveSettings();
+      renderOutfitSelect();
+      renderSpriteList();
+      updateFrame();
+    });
+
+    $("#omori-del-outfit").on("click", function () {
+      const name = s.outfit;
+      if (!confirm(`Удалить костюм "${name}"?`)) return;
+      delete s.profiles[s.activeProfile][name];
+      if (Object.keys(s.profiles[s.activeProfile]).length === 0) {
+        s.profiles[s.activeProfile]["Default"] = {};
+      }
+      s.outfit = Object.keys(s.profiles[s.activeProfile])[0];
+      saveSettings();
+      renderOutfitSelect();
+      renderSpriteList();
+      updateFrame();
+    });
+  }
+
+  jQuery(async () => {
+    createWidget();
+    addSettingsUI();
+    const { eventSource, event_types } = SillyTavern.getContext();
+    eventSource.on(event_types.CHAT_CHANGED, () => updateFrame("neutral"));
+    eventSource.on(event_types.MESSAGE_RECEIVED, () => updateFrame());
+    updateFrame("neutral");
+  });
+})();
